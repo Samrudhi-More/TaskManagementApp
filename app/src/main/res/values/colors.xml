@@ -1,0 +1,15 @@
+<resources>
+    <!-- Primary colors for the admin dashboard -->
+    <color name="primary_blue">#1E88E5</color>       <!-- Main blue for title and buttons -->
+    <color name="primary_blue_light">#6AB7FF</color> <!-- Lighter blue for highlights -->
+    <color name="success_green">#388E3C</color>      <!-- Green for total tasks -->
+    <color name="warning_orange">#F57C00</color>    <!-- Orange for pending tasks -->
+    <color name="bgGray">#F5F5F5</color>            <!-- Background gray -->
+    <color name="card_bg">#FFFFFF</color>           <!-- Card background -->
+    <color name="text_dark">#333333</color>        <!-- Dark text color -->
+    <color name="text_light">#555555</color>       <!-- Light text color -->
+    <color name="header_gradient_start">#1E88E5</color>
+    <color name="header_gradient_end">#42A5F5</color>
+    <color name="white">#FFFFFF</color>
+
+</resources>
