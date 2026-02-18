@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_dashboard"
+        android:title="Dashboard"
+        android:icon="@drawable/ic_dashboard"/>
+
+    <item
+        android:id="@+id/nav_add_employee"
+        android:title="Add Employee"
+        android:icon="@drawable/ic_add_user"/>
+
+    <item
+        android:id="@+id/nav_all_employees"
+        android:title="All Employees"
+        android:icon="@drawable/ic_employees"/>
+
+    <item
+        android:id="@+id/nav_assign_task"
+        android:title="Assign Task"
+        android:icon="@drawable/ic_check"/>
+
+    <item
+        android:id="@+id/nav_all_tasks"
+        android:title="All Tasks"
+        android:icon="@drawable/ic_clock"/>
+
+
+    <item
+        android:id="@+id/nav_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/nav_logout"
+        android:title="Logout" />
+
+</menu>

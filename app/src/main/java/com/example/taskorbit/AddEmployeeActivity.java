@@ -1,8 +1,10 @@
 package com.example.taskorbit;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class AddEmployeeActivity extends AppCompatActivity {
 
@@ -11,7 +13,16 @@ public class AddEmployeeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_all_employees);
 
-        // Form fields
+        // ===== Toolbar setup with back arrow =====
+        MaterialToolbar topAppBar = findViewById(R.id.topAppBar);
+        topAppBar.setNavigationOnClickListener(v -> {
+            // Navigate back to Admin Dashboard
+            Intent intent = new Intent(AddEmployeeActivity.this, AdminDashboardActivity.class);
+            startActivity(intent);
+            finish(); // Close AddEmployeeActivity
+        });
+
+        // ===== Form fields =====
         EditText etName = findViewById(R.id.etName);
         EditText etEmail = findViewById(R.id.etEmail);
         AutoCompleteTextView departmentDropdown = findViewById(R.id.etDepartment);
@@ -50,8 +61,16 @@ public class AddEmployeeActivity extends AppCompatActivity {
                 // Add employee to the list
                 DataManager.employeeList.add(new Employee(name, email, department, role));
                 Toast.makeText(this, "Employee Added", Toast.LENGTH_SHORT).show();
-                finish(); // Close activity
+                finish(); // Close AddEmployeeActivity
             }
         });
+    }
+
+    // Optional: system back button also goes to Admin Dashboard
+    @Override
+    public void onBackPressed() {
+        Intent intent = new Intent(this, AdminDashboardActivity.class);
+        startActivity(intent);
+        finish();
     }
 }

@@ -1,9 +1,11 @@
 package com.example.taskorbit;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.appbar.MaterialToolbar;
 import java.util.Calendar;
 
 public class AssignTaskActivity extends AppCompatActivity {
@@ -13,7 +15,19 @@ public class AssignTaskActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_assign_task);
 
-        // Form fields
+        // ===== Toolbar with back arrow =====
+        MaterialToolbar topAppBar = findViewById(R.id.topAppBar);
+        setSupportActionBar(topAppBar); // make it ActionBar
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true); // enable back button
+
+        // Back arrow click
+        topAppBar.setNavigationOnClickListener(v -> {
+            Intent intent = new Intent(AssignTaskActivity.this, AdminDashboardActivity.class);
+            startActivity(intent);
+            finish(); // close AssignTaskActivity
+        });
+
+        // ===== Form fields =====
         EditText etTitle = findViewById(R.id.etTitle);
         EditText etDescription = findViewById(R.id.etDescription);
         AutoCompleteTextView etDepartment = findViewById(R.id.etDepartment);
@@ -62,5 +76,13 @@ public class AssignTaskActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    // Optional: system back button behaves the same as toolbar arrow
+    @Override
+    public void onBackPressed() {
+        Intent intent = new Intent(this, AdminDashboardActivity.class);
+        startActivity(intent);
+        finish();
     }
 }

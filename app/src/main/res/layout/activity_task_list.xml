@@ -16,7 +16,7 @@
             android:text="Task List"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="@color/white"
+            android:background="@color/bgGray"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"/>
@@ -38,7 +38,8 @@
         android:id="@+id/tabLayoutTasks"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/bgGray"
+
         android:elevation="4dp"/>
 
     <!-- RecyclerView for tasks -->

@@ -1,127 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_gradient">
+    android:orientation="vertical"
+    android:background="@color/bgGray">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primaryBlue"
+        android:theme="@style/ThemeOverlay.Material3.ActionBar"
+        android:paddingStart="16dp"
+        app:navigationIcon="@drawable/ic_baseline_arrow_back_24"
+        app:title="Employee Management"
+        app:titleTextColor="@android:color/white"
+        app:titleCentered="true" />
 
-        <!-- Title -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Employee Management"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="@android:color/white"
-            android:layout_gravity="center"
-            android:layout_marginBottom="20dp"/>
 
-        <!-- Form Card -->
-        <androidx.cardview.widget.CardView
+    >
+
+    <!-- ScrollView MUST fill available space -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:elevation="8dp"
-            app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="@android:color/white">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <LinearLayout
+            <!-- Form Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                app:cardBackgroundColor="@android:color/white">
 
-                <!-- Name -->
-                <EditText
-                    android:id="@+id/etName"
-                    android:hint="Employee Name"
-                    android:background="@drawable/bg_edittext"
-                    android:padding="14dp"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"/>
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                <!-- Email -->
-                <EditText
-                    android:id="@+id/etEmail"
-                    android:hint="Email Address"
-                    android:inputType="textEmailAddress"
-                    android:background="@drawable/bg_edittext"
-                    android:padding="14dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"/>
+                    <EditText
+                        android:id="@+id/etName"
+                        android:hint="Employee Name"
+                        android:background="@drawable/bg_edittext"
+                        android:padding="14dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"/>
 
-                <!-- Department Dropdown -->
-                <AutoCompleteTextView
-                    android:id="@+id/etDepartment"
-                    android:hint="Select Department"
-                    android:background="@drawable/bg_edittext"
-                    android:padding="14dp"
-                    android:focusable="false"
-                    android:clickable="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"/>
+                    <EditText
+                        android:id="@+id/etEmail"
+                        android:hint="Email Address"
+                        android:inputType="textEmailAddress"
+                        android:background="@drawable/bg_edittext"
+                        android:padding="14dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"/>
 
-                <!-- Role Dropdown -->
-                <AutoCompleteTextView
-                    android:id="@+id/etRole"
-                    android:hint="Select Role (Employee / Manager)"
-                    android:background="@drawable/bg_edittext"
-                    android:padding="14dp"
-                    android:focusable="false"
-                    android:clickable="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="18dp"/>
+                    <AutoCompleteTextView
+                        android:id="@+id/etDepartment"
+                        android:hint="Select Department"
+                        android:background="@drawable/bg_edittext"
+                        android:padding="14dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"/>
 
-                <!-- Button -->
-                <Button
-                    android:id="@+id/btnSave"
-                    android:text="Add Employee"
-                    android:textColor="@android:color/white"
-                    android:textStyle="bold"
-                    android:background="@drawable/bg_button"
-                    android:padding="14dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    <AutoCompleteTextView
+                        android:id="@+id/etRole"
+                        android:hint="Select Role (Employee / Manager)"
+                        android:background="@drawable/bg_edittext"
+                        android:padding="14dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"/>
 
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+                    <Button
+                        android:id="@+id/btnSave"
+                        android:text="Add Employee"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/primaryBlue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-        <!-- Search Bar -->
-        <EditText
-            android:id="@+id/etSearch"
-            android:hint="Search employee..."
-            android:drawableStart="@android:drawable/ic_menu_search"
-            android:background="@drawable/bg_edittext"
-            android:padding="14dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"/>
-
-        <!-- RecyclerView Section -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="400dp"
-            android:layout_marginTop="15dp"
-            android:elevation="6dp"
-            app:cardCornerRadius="12dp"
-            app:cardBackgroundColor="@android:color/white">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
+            <!-- RecyclerView -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="10dp"/>
-        </androidx.cardview.widget.CardView>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="6dp"
+                app:cardBackgroundColor="@android:color/white">
 
-    </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    android:padding="8dp"/>
+            </com.google.android.material.card.MaterialCardView>
 
-</ScrollView>
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

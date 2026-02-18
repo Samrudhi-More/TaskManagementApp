@@ -1,3 +1,15 @@
 <resources>
-    <string name="app_name">TaskOrbit</string>
+    <string name="app_name">Admin Dashboard</string>
+    <string name="welcome_message">Welcome👋</string>
+    <string name="dashboard_subtitle">Manage your employees and tasks</string>
+    <string name="employees_label">Employees</string>
+    <string name="total_tasks_label">Total Tasks</string>
+    <string name="pending_tasks_label">Pending Tasks</string>
+    <string name="btn_add_employee">Add Employee</string>
+    <string name="btn_all_employees">All Employees</string>
+    <string name="btn_assign_task">Assign Task</string>
+    <string name="btn_all_tasks">All Tasks</string>
+    <string name="open_drawer">Open Drawer</string>
+    <string name="close_drawer">Close Drawer</string>
+
 </resources>

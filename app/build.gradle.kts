@@ -45,4 +45,5 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("com.google.android.material:material:<latest-version>")
     implementation("com.google.android.material:material:1.8.0")
+    implementation("com.google.android.material:material:1.11.0")
 }
